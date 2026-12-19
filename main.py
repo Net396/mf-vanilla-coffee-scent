@@ -23,7 +23,18 @@ TEXT = (
 )
 
 
+def check_recipe(text):
+    # Kitchen ingredients only, quantities exact, and the
+    # room-only warning must never be edited away.
+    for item in ("coffee beans", "vanilla", "cinnamon",
+                 "orange peel", "brown sugar"):
+        assert item in text, item
+    assert "do not apply to skin" in text
+    return text
+
+
 def main():
+    check_recipe(TEXT)
     assert len(TEXT) <= 1000, len(TEXT)
     out = os.environ.get("OUTPUT_DIR", "/output")
     os.makedirs(out, exist_ok=True)
